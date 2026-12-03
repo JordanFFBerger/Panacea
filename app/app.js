@@ -9,6 +9,7 @@ const dateLabel = e => day(e).toLocaleDateString('en-US',{month:'short',day:'num
 function render(){
  $('#categories').innerHTML=['All','Music','Food','Arts','Books','Gaming','Outdoors'].map(c=>`<button class="${category===c?'active':''}" data-category="${c}" aria-pressed="${category===c}">${c==='All'?'✳ ':''}${c}</button>`).join('');
  let list=events.filter(e=>(category==='All'||e.category===category)&&`${e.title} ${e.venue} ${e.activities.join(' ')} ${e.category}`.toLowerCase().includes($('#search').value.toLowerCase()));
+ if ($('#date-ideas').checked) list = list.filter(isDateIdea);
  const period=$('#date').value;
  list=list.filter(e=>period==='all'||period==='week'&&e.offset<=7||period==='month'&&e.offset<=30||period==='weekend'&&[0,6].includes(day(e).getDay()));
  list=list.filter(e=>$('#price').value==='all'||$('#price').value==='free'&&e.price===0||$('#price').value==='25'&&e.price<=25);
@@ -27,8 +28,8 @@ function render(){
  $('#profile').innerHTML='<h3>Your local guest profile</h3><p>Plans and saved events stay in this browser. Demo signups are not real reservations.</p>';
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.category){category=b.dataset.category;render()}if(b.dataset.view){view=b.dataset.view;render()}if(b.dataset.open)detail(+b.dataset.open);if(b.dataset.save){const id=+b.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('rr-saved',JSON.stringify(saved));render();if($('#detail').open)detail(id)}if(b.dataset.join){const id=+b.dataset.join;joined=joined.includes(id)?joined.filter(x=>x!==id):[...joined,id];localStorage.setItem('rr-joined',JSON.stringify(joined));render();detail(id)}if(b.id==='reset'){category='All';view='discover';$('#search').value='';$('#date').value='all';$('#price').value='all';render()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.category){category=b.dataset.category;render()}if(b.dataset.view){view=b.dataset.view;render()}if(b.dataset.open)detail(+b.dataset.open);if(b.dataset.save){const id=+b.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('rr-saved',JSON.stringify(saved));render();if($('#detail').open)detail(id)}if(b.dataset.join){const id=+b.dataset.join;joined=joined.includes(id)?joined.filter(x=>x!==id):[...joined,id];localStorage.setItem('rr-joined',JSON.stringify(joined));render();detail(id)}if(b.id==='reset'){category='All';view='discover';$('#search').value='';$('#date').value='all';$('#price').value='all';$('#date-ideas').checked=false;render()}});
 $('#close-detail').onclick=()=>$('#detail').close();$('#detail').addEventListener('click',e=>{if(e.target===$('#detail'))$('#detail').close()});
-['search','date','price','sort'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',render));
+['search','date','price','sort','date-ideas'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',render));
 render();
 
