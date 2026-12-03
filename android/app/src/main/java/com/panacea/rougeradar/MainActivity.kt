@@ -95,10 +95,10 @@ fun RadarApp() {
             Text(androidx.compose.ui.res.stringResource(R.string.app_name),style=MaterialTheme.typography.titleLarge)
             TextButton(shape=androidx.compose.ui.graphics.RectangleShape,onClick={mode=when(mode){"Auto"->"Day";"Day"->"Night";else->"Auto"};prefs.edit().putString("theme",mode).apply()}) { Text("◐ $mode") }
         } } },bottomBar={ Surface(tonalElevation=3.dp) { Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(4.dp)) {
-            listOf("Discover","Nearby","Saved","Profile").forEach { name ->
+            listOf("Discover","Nearby","Hop","Saved","Profile").forEach { name ->
                 TextButton(shape=androidx.compose.ui.graphics.RectangleShape,onClick={tab=name;selected=null},modifier=Modifier.weight(1f)) {
                     Column(horizontalAlignment=Alignment.CenterHorizontally) {
-                        Text(when(name){"Discover"->"⌂";"Nearby"->"◎";"Saved"->"♡";else->"☷"},style=MaterialTheme.typography.titleLarge)
+                        Text(when(name){"Discover"->"⌂";"Nearby"->"◎";"Saved"->"♡";"Hop"->"🐇";else->"☷"},style=MaterialTheme.typography.titleLarge)
                         Text(name,style=MaterialTheme.typography.labelSmall)
                     }
                 }
@@ -114,7 +114,8 @@ fun RadarApp() {
                         { selected = null }, { toggle(event.key, false) }, { toggle(event.key, true) },
                         attended = listing?.id in attendance,
                         onAttendance = listing?.let { { toggleAttendance(it) } })
-                } else if (tab == "Profile") {
+                } else if (tab == "Hop") { HopPlannerScreen(events) }
+                else if (tab == "Profile") {
                     AttendanceProfile(attendance.values.map { it.toDisplayEvent() }, saved,
                         onOpen = { selected = it }, onSave = { toggle(it, false) })
                 }
