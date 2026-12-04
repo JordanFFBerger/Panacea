@@ -5,6 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 val configuredApiUrl = providers.gradleProperty("panaceaApiUrl").orNull?.trimEnd('/')
+val useUsbApi = providers.gradleProperty("panaceaUsb").orNull == "true"
+val debugApiUrl = configuredApiUrl ?: if (useUsbApi) "http://127.0.0.1:3000" else "http://10.0.2.2:3000"
 configuredApiUrl?.let {
     val uri = URI(it)
     require(uri.scheme == "https" && uri.host != null && uri.userInfo == null && uri.query == null && uri.fragment == null) {
@@ -23,7 +25,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
-        debug { buildConfigField("String", "EVENT_API_URL", "\"${configuredApiUrl ?: "http://10.0.2.2:3000"}\"") }
+        debug { buildConfigField("String", "EVENT_API_URL", "\"${debugApiUrl}\"") }
         release { buildConfigField("String", "EVENT_API_URL", "\"${configuredApiUrl.orEmpty()}\"") }
     }
     buildFeatures { compose = true; buildConfig = true }
