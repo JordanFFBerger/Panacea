@@ -13,3 +13,12 @@ The app uses human-made images. Event photos illustrate the category; they do no
 | `goddess_panacea.jpg` | [Panakeia statue, Archaeological Museum of Dion](https://commons.wikimedia.org/wiki/File:The_children_of_Asklepios,_Panakeia,_2nd_c._AD,_Archaeological_Museum,_Dion_(7076604419)_cropped_detail.jpg) — Carole Raddato, Commons crop by Deiadameian, further cropped to a portrait | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | `discover_day.jpg` | [Downtown Baton Rouge, Louisiana and Mississippi River](https://commons.wikimedia.org/wiki/File:Downtown_Baton_Rouge%2C_Louisiana_and_Mississippi_River.jpg) — Spatms | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `discover_night.jpg` | [Downtown Baton Rouge](https://commons.wikimedia.org/wiki/File:Downtown_Baton_Rouge.jpg) — getmahesh | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+
+Category placeholders appear while event artwork loads and when artwork is unavailable. Existing credited photos cover music, books/talks, food, arts, gaming, and outdoors. The downtown day photo covers community and other categories.
+
+| Asset | Work and creator | License |
+| --- | --- | --- |
+| cover_sports.jpg | [Basketball Hoop in Basketball Court](https://www.pexels.com/photo/basketball-hoop-in-basketball-court-1752757/) — Markus Spiske | [Pexels License](https://www.pexels.com/license/) |
+| cover_film.jpg | [A Group of People Watching Movie](https://www.pexels.com/photo/a-group-of-people-watching-movie-7991318/) — Tima Miroshnichenko | [Pexels License](https://www.pexels.com/license/) |
+| cover_comedy.jpg | [A microphone is shown in front of a stage](https://www.pexels.com/photo/a-microphone-is-shown-in-front-of-a-stage-17722679/) — Karla De León | [Pexels License](https://www.pexels.com/license/) |
+| cover_nightclubs.jpg | [Colored Lights in the Club](https://www.pexels.com/photo/colored-lights-in-the-club-8448565/) — Daniel Nouri | [Pexels License](https://www.pexels.com/license/) |

@@ -15,6 +15,10 @@ import androidx.compose.ui.unit.dp
 
 private data class PhotoCredit(val title: String, val author: String, val source: String, val license: String, val terms: String)
 private val photoCredits = listOf(
+    PhotoCredit("Basketball Hoop in Basketball Court", "Markus Spiske", "https://www.pexels.com/photo/basketball-hoop-in-basketball-court-1752757/", "Pexels License", "https://www.pexels.com/license/"),
+    PhotoCredit("A Group of People Watching Movie", "Tima Miroshnichenko", "https://www.pexels.com/photo/a-group-of-people-watching-movie-7991318/", "Pexels License", "https://www.pexels.com/license/"),
+    PhotoCredit("A microphone is shown in front of a stage", "Karla De León", "https://www.pexels.com/photo/a-microphone-is-shown-in-front-of-a-stage-17722679/", "Pexels License", "https://www.pexels.com/license/"),
+    PhotoCredit("Colored Lights in the Club", "Daniel Nouri", "https://www.pexels.com/photo/colored-lights-in-the-club-8448565/", "Pexels License", "https://www.pexels.com/license/"),
     PhotoCredit("Downtown Baton Rouge, Louisiana and Mississippi River", "Spatms", "https://commons.wikimedia.org/wiki/File:Downtown_Baton_Rouge%2C_Louisiana_and_Mississippi_River.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
     PhotoCredit("Downtown Baton Rouge", "getmahesh", "https://commons.wikimedia.org/wiki/File:Downtown_Baton_Rouge.jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"),
     PhotoCredit("Ravi Coltrane at the Blue Note", "Frank Schulenburg", "https://commons.wikimedia.org/wiki/File:Ravi_Coltrane_at_the_Blue_Note%2C_March_7%2C_2023-L1002389.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
