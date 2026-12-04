@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.cjs",
-    "check": "node --check app/app.js && node --check app/data.js && node --check app/details.js && node --check app/trending.js && node --check app/theme.js && node --check server.cjs",
+    "check": "node --check app/app.js && node --check app/date-ideas.js && node --check app/data.js && node --check app/details.js && node --check app/trending.js && node --check app/theme.js && node --check server.cjs",
     "qa": "node qa/agent.mjs"
   }
 }

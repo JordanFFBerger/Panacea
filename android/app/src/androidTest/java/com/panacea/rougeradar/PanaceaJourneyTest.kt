@@ -42,6 +42,23 @@ class PanaceaJourneyTest {
         }
     }
 
+    @Test fun dateIdeasCombinesWithSearchAndResetsFromEmptyResults() {
+        val list = app.onNodeWithTag("event-list")
+        val search = app.onNodeWithTag("event-search")
+        list.performScrollToNode(hasTestTag("event-search"))
+        search.performTextInput("Weekend Kick Off")
+        search.performImeAction()
+        awaitEvent("Weekend Kick Off at")
+        list.performScrollToNode(hasText("Date ideas"))
+        app.onNodeWithText("Date ideas").performClick()
+        list.performScrollToNode(hasText("0 events"))
+        list.performScrollToNode(hasText("Reset filters"))
+        app.onNodeWithText("Reset filters").performClick()
+        list.performScrollToNode(hasText("Date ideas"))
+        app.onNodeWithText("Date ideas").assertIsNotSelected()
+        awaitEvent("Weekend Kick Off at")
+    }
+
     @Test fun searchOpensFreeEvent() {
         openEvent("white light", "White Light Night")
         app.onNodeWithText("Free").performScrollTo().assertIsDisplayed()

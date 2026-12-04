@@ -28,11 +28,13 @@ fun EventDiscovery(events:List<Event>,catalogStatus:String,tab:String,saved:Set<
     var category by rememberSaveable { mutableStateOf("All") }
     var period by rememberSaveable { mutableStateOf("Any date") }
     var price by rememberSaveable { mutableStateOf("Any price") }
+    var dateIdeasOnly by rememberSaveable { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(if (tab == "Nearby") "Distance" else "Soonest") }
     val today = java.time.LocalDate.now(java.time.ZoneId.of("America/Chicago"))
     val filtered=events.filter { e ->
         (tab != "Saved" || e.key in saved) &&
         (category=="All" || e.category==category) &&
+        (!dateIdeasOnly || e.isDateIdea()) &&
         (query.isBlank() || "${e.title} ${e.venue} ${e.category} ${e.activities.joinToString()}".contains(query,true)) &&
         (price!="Free" || e.amount==0.0) && (price!="Under $25" || (e.amount?.let { it < 25.0 } == true)) &&
         (period!="This week" || e.date in today..today.plusDays(7)) && (period!="Weekend" || e.date.dayOfWeek.value>=6)
@@ -66,12 +68,26 @@ fun EventDiscovery(events:List<Event>,catalogStatus:String,tab:String,saved:Set<
             FilterMenu(price,listOf("Any price","Free","Under $25"),Modifier.weight(1f)){price=it}
             FilterMenu(sort, if (tab == "Nearby") listOf("Distance","Soonest","Price") else listOf("Soonest","Price"),Modifier.weight(1f)){sort=it}
         } }
+        item {
+            FilterChip(
+                selected = dateIdeasOnly,
+                onClick = { dateIdeasOnly = !dateIdeasOnly },
+                label = { Text("Date ideas") },
+                shape = RectangleShape
+            )
+        }
         if (tab == "Saved") item { PhotoCredits() }
         item { Text("${filtered.size} events",style=MaterialTheme.typography.labelSmall) }
         if(filtered.isEmpty()) item { Column(Modifier.padding(vertical=24.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             Text("A little quiet here.",style=MaterialTheme.typography.titleLarge)
-            Text(if(tab=="Saved") "Save an event from Discover to find it here." else "Try another search or filter.")
-            OutlinedButton(shape=androidx.compose.ui.graphics.RectangleShape,onClick={query="";category="All";price="Any price";period="Any date"}) { Text("Reset filters") }
+            Text(if(tab=="Saved" && saved.isEmpty()) "Save an event from Discover to find it here." else "Try another search or filter.")
+            OutlinedButton(shape=androidx.compose.ui.graphics.RectangleShape,onClick={
+                query = ""
+                category = "All"
+                price = "Any price"
+                period = "Any date"
+                dateIdeasOnly = false
+            }) { Text("Reset filters") }
         } }
         items(filtered,key={it.key}) { e -> EventCard(e,e.key in saved,e.key in joined,tab=="Nearby",{onOpen(e.key)},{onSave(e.key)}) }
         if (events.any { it.listing?.sourceName == "Has Things" }) item {
